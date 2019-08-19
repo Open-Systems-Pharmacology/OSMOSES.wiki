@@ -1,0 +1,100 @@
+# Include Individuals-BB once defined!
+
+A concept of the implementation of the modularization concept for MoBi.
+
+## Definitions:
+- **Entity**: everything within the model structure - molecule, container, parameter, parameter value...
+- **Building Block (BB)**: remains as in current OSPS logic - a summary of specific model parts.
+- **Module**: A set of BB
+  - _PK-Sim module_: A module based on a PK-Sim model. Not editable by default. May contain the whole PBPK model or just some modules.
+  - _Extension module_: (xMoodule) Editable modules that can be combined with PK-Sim modules.
+- **PK-Sim snapshot**: part of the PK-Sim module allowing the re-creation of the this PK-Sim module or the combination of PK-Sim modules.
+- **Model configuration**: combination of modules.
+- **Model**: An instance of a model configuration.
+- **Simulation**: Combinatioin of the **model** and the results of a simulation of this model.
+- **Individual**: Parameter set describing the physiological properties of an individual. The parameter set reffered to is limited to the parameters provided by PK-Sim (and, if extension of the SS require, some additional parameters), it should _not_ describe e.g. different disease states.
+- **MoBi-project**: A MoBi-file (e.g. *.mbp3) containing modules, model configurations, models, observed data, etc.
+
+## Project structure
+A MoBi-project is based on **modules**. Every module consists of **building blocks (BB)**, with BB types *Spatial Structures (SS)*, *Molecules*, *Reactions*, *Passive Transports*, *Observers*, *Events*, *Parameter Values (PV)*, *Local Properties (LP)*, and *Initial conditions (IC)*. Every module inlcudes exactly one BB of each type. Empty BBs are allowed.
+
+
+| Module           |          |          |                   |          |       |    |   |                   |
+|------------------|----------|----------|-------------------|----------|-------|----|---|--------------------|
+| Spatial Structure| Molecules| Reactions| Passive Transports| Observers| Events| PV | LP| IC |
+|                  |          |          |                   |          |       | Values of parameters (global and local). Only list parameters which values are different from the original value in the BB. Do not list parameters that are defined by an ODE. | An n x m matrix, with n the number of molecules and m the number of containers, with boolean properties for "isPresent" and "Negative values allowed". | An (n+p) x m matrix, with n the number of molecules, p the number of parameters defined by ODE, and m the number of containers, with start values of parameters defined by ODE and molecules, and the corresponding scaling factors|
+
+## PK-Sim modules
+A project in MoBi can be based on a PBPK model exported from PK-Sim. This model is present as a **PK-Sim module** and contains *all of the BB types*. A model exported from PK-Sim can result in multiple PK-Sim modules in MoBi - a module with the basic PBPK model and extensions like the pregnancy module. The basic PK-Sim module must be sufficient for creating a valid model configuration. PK-Sim modules cannot be edited by default. If the user decides to edit a PK-Sim module, the PK-Sim module will be converted to an extension module. A project can contain multiple or no PK-Sim modules. Every PK-Sim module will contain the *snapshot* of the PK-Sim model that will allow recreating of the model in PK-Sim and. As one PK-Sim model can result in multiple PK-Sim modules in MoBi, the same snapshot can be assigned to multiple modules.
+
+It is possible to save the snapshot associated with a PK-Sim module (e.g. right-click "Save PK-Sim snapshot") so the model can be recreated in PK-Sim.
+
+## Extension modules
+Each MoBi project contains any number of **Extension modules**.
+
+Each module containing molecules automatically contains default LP and IC entries for these molecules in the PK-Sim module(s) or the combination of all PK-Sim modules with the SS BB within the module.
+
+Each SS defines default values of "isPresent" and "Negative values allowed" for certain types of molecules (floating compounds, enzymes, transporters) (selctable via a check-box). A SS BB within an extension module may contain containers that are _not connected_ with a common parent container. Example - a tumor organ and a kidney organ. Each top-level container within a sub-module ("Tumor" and "Kidney") **must** have a property "Parent container", which is the full path of the container in the hierarchy. During combination of the modules, containers will be placed as direct children of the specified parent container.
+
+*Creation* of new modules can be performed from scratch ("Create new module" creates a module with empty BBs) or by copying whole modules ("Clone module") or parts of the modules (e.g., multi-select SS and reactions BB and select "Create new module from..."). It is furthermore possible to save modules (as pkml), or save BB and load them in modules.
+
+## Neighborhoods
+To allow replacement or addition of structures to the spatial structure (e.g., adding tumor, or replacing the kidney) within modules, the module has to come with the information about how the organ (or just some containers) are connected to the whole organism. Therefore:
+
+- It should be possible to create neighborhoods by other means than drag-and-drop. E.g., a UI "Create neighborhood", where the user selects (or types in the full path to) the neighbors. In case of a tumor module, the user would select "Tumor|Plasma" as one neighbor, and type in "Organism|VenousBlood|Plasma" as the second neighbor.
+
+A neighborhood is described by:
+- Name
+- ID
+- Full path to the first neighbor
+- Full path to the second neighbor
+- Parameters
+- Sub-container "MoleculeProperties"
+  - Parameters
+
+Each spatial structure BB within a module has a list of neighborhoods. Combining modules will overwrite neighborhoods with identical neighbors (i.e., matching of neighborhoods is performed by their neighbors and not by names). Deleting of neighborhoods is possible by defining them in the "Delete"-list of the SS BB.
+
+Exporting of a container to a PKML also exports all its sub-containers and all neighborhoods that have this container or his sub-containers as a neighbor.
+
+If an extension module defines a neighborhood with a neighbor that is not present in the model configuration, the model configuration is created and warnings are displayed ("WARNING: The neighborhood "Tumor_pls_Head_pls" was not created, as the neighbor "Organism|Head|Plasma" is not present!").
+
+## Deletion of entities
+An extension module does not only allow to _extend_ or _overwrite_ the entities of modules it is combined with (e.g., PK-Sim modules), but also to _delete_ certain parts present in other modules.
+
+## Model configuration
+
+Specific combination of modules is called **model configuration**. Upon building the model configuration, the extension modules will *extend* or *overwrite* the selected PK-Sim modules. The user is allowed to select multiple PK-Sim modules, or PK-Sim modules in combination with extension modules, or only the extension module(s). The number of extension modules selected is not limited. The selection of PK-Sim and extension modules results in an *hierarchy* of the modules within the build configuration. Multple PK-Sim modules are always extended to a common PK-Sim module. Selected extension module 1 extends/overwrites the common PK-Sim module, selected extension module 2 overwrites/extends the combination of the common PK-Sim module and module 1, and so on. Internally, the software will create new BBs from the combination of the modules and create the models applying the current logic. Combinations of BBs will be created by the following logic:
+1. For each entity in module 1:
+* If the entity is not present in the common PK-Sim module, add the entity to the new combination
+* If the entity is present in the common PK-Sim module module, use the instance defined in module 1 in the new combination
+2. Repeat 1. for each module as defined in the hierarchy of the selected modules
+3. Create the final combination of the BBs as a model configuration.
+
+The model configuration will potentially contain LP and IC values that are not defined in the modules (e.g., a combination of a module with new molecules with a module with a new organ). These values are populated with default values (initial condition e.g. 0). The newly created BBs can be exported and re-imported as new modules, resulting in modules containg the intial conditions for these non-standard combinations.
+
+Model configurations can be **configured** and **cloned**.
+
+From model configurations, **models** can be created. A single model configuration can have multiple models. All these models will have the same structure, but may differ in their parameters. *Batch actions* such as "run all", "update all" will be available as an option in the context menu of model configuration.
+
+## Commit changes
+Commit to module will replace commit to BB. Only commiting changed values of parameters will be supported. The changed value will be propagated to the PV of the last module where the respective parameter is present. E.g., if Parameter A is present in Modules 4, 2, and any PK-Sim module (the number corresponds to the hierarchy selected during model configuration creation), the value will be propagated to Module 4. _Alternatively_: Show dialogue to select to which module the changes should be commited to.
+
+## Generic modules
+Some modules should be applied to not specified molecules. As an example, a module of binding to Albumin with dynamic albumin PBPK. Such a module would provide albumin PBPK parts (i.e., molecules, reactions, LP and initial conditions) and reactions (and potentially parameter values) that are generic for the binding partner. A list of _reserved keywords_ will allow to design such modules in generic way. Reserved keywods are: _EDUCT_, _PRODUCT_. _Alternatively_: generic molecules are defined not by reserved keywords but by using nameing convention such as _MOLECULE_yourmoleculename1_, _MOLECULE_yourmoleculename2_. A reaction defining the binding of a molecule to albumin to a molecule will have _MOLECULE_yourmoleculename1_ and albumin (provided within the module) as educts, and _MOLECULE_yourmoleculename2_ as product.
+
+The concept of generic keywords allows to overwrite values of parameters / properties of molecues, e.g., resetting the value of "Fraction unbound" to 1 for the dynamic albumin binding module. In the PV of the module, the path to the parameter will read "_MOLECULE_yourmoleculename1_|Fraction unbound".
+
+* _Alternative 1_
+Upon loading of the generic module into the project, the user has to select which molecule from the modules will correspond to _MOLECULE_yourmoleculename1_ and _MOLECULE_yourmoleculename2_. The drawback of such a solution is that the project may end up having multiple almost redundant modules. Changing such a module would require change of all imported modules (redundancy).
+
+* _Alternative 2_
+During creation of model configuration, the user has to select which molecule from the modules will correspond to _MOLECULE_yourmoleculename1_ and _MOLECULE_yourmoleculename2_. This allows to re-utilize the generic modules by selecting it multiple times in model configuration creation. For each selected instance, the user will select the molecules corresponding to the generic names. To differentiate between module that can be selected multiple times (only makes sence for generic modules) and those can be selected only once, a module will have a property "isMultipleSelectionAllowed", defined by a check-box. The drawback of this solution is that the concept does not allow creation of new molecules, e.g. generic products. This could be possible to implement but would require additional syntax - we will have to differentiate between generic molecules that will be selected upon model configuration creation (e.g., educt of the binding reaction), and the generic names of _newly created_ molecules (e.g., the product).
+
+## Administration protocols
+MoBi should provide a wizard similar to that in PK-Sim to allow convenient creation of administration protocolls. Combined with the **Generic modules** as described above, the administration protocolls could be stored as separate modules and applied repeatedly during model configuration creation. Only possible if _Alternative 2_ for generic modules is implemented.
+
+## Individuals
+Individuals are defined by parameter sets. A wizard for creating such parameter sets similar to that in PK-Sim should be implemented. Each individual will be a module, consisting of a PV. _Alternatively_: introduce a grouping _Individuals_, that would be de facto a set of modules, but would be easier to manage -> During model configuration creation, one has to select an _individual_ (internally handled as a module).
+
+## Populations
+Models can be exported to PK-Sim for population simulations.
