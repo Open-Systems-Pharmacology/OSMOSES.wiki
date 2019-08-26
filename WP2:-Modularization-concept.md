@@ -59,7 +59,22 @@ Exporting of a container to a PKML also exports all its sub-containers and all n
 If an extension module defines a neighborhood with a neighbor that is not present in the model configuration, the model configuration is created and warnings are displayed ("WARNING: The neighborhood "Tumor_pls_Head_pls" was not created, as the neighbor "Organism|Head|Plasma" is not present!").
 
 ## Deletion of entities
-An extension module does not only allow to _extend_ or _overwrite_ the entities of modules it is combined with (e.g., PK-Sim modules), but also to _delete_ certain parts present in other modules.
+An extension module does not only allow to _extend_ or _overwrite_ the entities of modules it is combined with (e.g., PK-Sim modules), but also to _delete_ certain parts present in other modules. This functionality will be implemented with **Deletion-Lists** as part of the BBs within the extension modules. A deletion-list holds full paths to the entities that will be deleted from the model structure. Every deletion is recursive, i.e., all children of an entity specified in the deletion-list will also be removed from the final structure.
+
+The user can create entries either by typing the full path or by selecting them from a tree.
+
+- For SS BB, containers or neighborhoods can be added to the list.
+- For molecules, molecules as such can be added to the list.
+- For reactions, the reactions can be added to the list.
+- For passive transports, either single PT, or
+-- _Conditions_ of certain transports, e.g., `"DrugAbsorption_para|SOURCE|Lumen"`, `"DrugAbsorption_para|TARGET|Mucosa"`, `"DrugAbsorption_para|INCLUDE|Glucose"`, `"DrugAbsorption_para|EXCLUDE|Insulin"`. If these entries are added to the "Remove"-list, the respective conditions will be removed from the existing transports.
+-- Similarly, for PT we could introduce the "Add"-list to add conditions
+- For observers, the observerst themselves and the conditions similarly as for the PT
+- For Events, full path to the container that should be removed.
+- No "Delete" for IC, LP, and PV
+- No "Delete" for the "Individuals"-BB.
+
+In case an entry defined in the "Delete"-list is not found, the model configuration should be created and a warning generated.
 
 ## Model configuration
 
