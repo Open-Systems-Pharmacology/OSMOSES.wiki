@@ -85,6 +85,8 @@ Specific combination of modules is called **model configuration**. Upon building
 2. Repeat 1. for each module as defined in the hierarchy of the selected modules
 3. Create the final combination of the BBs as a model configuration.
 
+Deletions are performed according to the hierarchy of the selected modules. I.e., if extension module 1 has an entry "Organism|Kidney" in the "Deletion"-list, and extension module 2 has a container "Organism|Kidney" (extended kidney), the final model configuration **will** have a kidney, because module 2 is applied after module 1.
+
 The model configuration will potentially contain LP and IC values that are not defined in the modules (e.g., a combination of a module with new molecules with a module with a new organ). These values are populated with default values (initial condition e.g. 0). The newly created BBs can be exported and re-imported as new modules, resulting in modules containg the intial conditions for these non-standard combinations.
 
 Model configurations can be **configured** and **cloned**.
