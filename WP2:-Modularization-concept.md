@@ -1,5 +1,3 @@
-# Include Individuals-BB once defined!
-
 A concept of the implementation of the modularization concept for MoBi.
 
 ## Definitions:
@@ -12,7 +10,7 @@ A concept of the implementation of the modularization concept for MoBi.
 - **Model configuration**: combination of modules.
 - **Model**: An instance of a model configuration.
 - **Simulation**: Combinatioin of the **model** and the results of a simulation of this model.
-- **Individual**: Parameter set describing the physiological properties of an individual. The parameter set reffered to is limited to the parameters provided by PK-Sim (and, if extension of the SS require, some additional parameters), it should _not_ describe e.g. different disease states.
+- **Individual**: Parameter set describing the physiological properties of an individual. The parameter set referred to is limited to the parameters provided by PK-Sim (and, if extension of the SS require, some additional parameters), it should _not_ describe e.g. different disease states.
 - **MoBi-project**: A MoBi-file (e.g. *.mbp3) containing modules, model configurations, models, observed data, etc.
 
 ## Project structure
@@ -109,7 +107,23 @@ Alternatively to the multiple selection of a submodule: multiple REPLACEMENT of 
 MoBi should provide a wizard similar to that in PK-Sim to allow convenient creation of administration protocolls. Combined with the **Generic modules** as described above, the administration protocolls could be stored as separate modules and applied repeatedly during model configuration creation. Only possible if _Alternative 2_ for generic modules is implemented.
 
 ## Individuals
-Individuals are defined by parameter sets. A wizard for creating such parameter sets similar to that in PK-Sim should be implemented. Each individual will be a module, consisting of a PV. _Alternatively_: introduce a grouping _Individuals_, that would be de facto a set of modules, but would be easier to manage -> During model configuration creation, one has to select an _individual_ (internally handled as a module).
+A new BB-type **Individuals** will be introduced. This BB is not part of a module but will be shared within the project. The entries of this BB contain spatial structure parameter sets describing individual physiology **and** the expression profiles of proteins. The respective parameters in the spatial structure BB will be filled out with "NaN"-values. When converting a PK-Sim module into an extension module (i.e., making the PK-Sim module editable), the user has to select an Individual based on which the missing values will be filled out.
+
+In addition to parameter values, each Individual-entry stores the information needed to re-create the specific individual. The information is:
+- Species
+- Population
+- Gender
+- Age
+- Weight
+- Height
+- User-defined Anatomy & Physiology (as in the corresponding PK-Sim tab).
+- **Expression profiles??**
+
+Upon creation of a Model Configuration,  an individual **must** be selected if a PK-Sim module is used. If no PK-Sim modules are used (e.g., a QSP model or a PBPK model using a PBPK module that has been changed and is no longer a valid PK-Sim module). In the hierarchy of the selected modules, the Individuals-BB always comes before the extension modules (i.e., the parameters are applied to the standard PK-Sim module (incl. PK-Sim extension modules, if applicable)).
+
+An Individual-BB is always created upon import of a PK-Sim model based on the information stored in the "Individuals"-part of the PK-Sim snapshot. To create a new Individuals-entry, the respective individual has to be created in PK-Sim and exported to a file.
+
+To allow **aging**, this property must be selected upon creation of the individual in PK-Sim. In this case, the corresponding parameters well be represented by table formulas.
 
 ## Populations
 Models can be exported to PK-Sim for population simulations.
