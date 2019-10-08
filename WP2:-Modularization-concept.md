@@ -39,7 +39,7 @@ Each SS defines default values of "isPresent" and "Negative values allowed" for 
 ## Neighborhoods
 To allow replacement or addition of structures to the spatial structure (e.g., adding tumor, or replacing the kidney) within modules, the module has to come with the information about how the organ (or just some containers) are connected to the whole organism. Therefore:
 
-- It should be possible to create neighborhoods by other means than drag-and-drop. E.g., a UI "Create neighborhood", where the user selects (or types in the full path to) the neighbors. In case of a tumor module, the user would select "Tumor|Plasma" as one neighbor, and type in "Organism|VenousBlood|Plasma" as the second neighbor.
+- It should be possible to create neighborhoods by other means than drag-and-drop. E.g., a UI "Create neighborhood", where the user selects (or types in the full path to) the neighbors. In case of a tumor module, the user would select "PARENT|Tumor|Plasma" as one neighbor, and type in "Organism|VenousBlood|Plasma" as the second neighbor. the "PARENT keyword is necessary as the path within the module is not complete.
 
 A neighborhood is described by:
 - Name
