@@ -20,9 +20,16 @@ A MoBi-project is based on **modules**. Every module consists of **building bloc
 | Module           |          |          |                   |          |       |    |   |                   |
 |------------------|----------|----------|-------------------|----------|-------|----|---|--------------------|
 | Spatial Structure| Molecules| Reactions| Passive Transports| Observers| Events| PV | IC |
-|                  |          |          |                   |          |       | Values of parameters (global and local). Only list parameters which values are different from the original value in the BB. Do not list parameters that are defined by an ODE. | An (n x m) + p list, with n the number of molecules, m the number of containers, and p the number of parameters defined by an ODE, holding start values of molecules and parameters, the corresponding scaling factors, and the "negative values allowed" property. If an entry for molecule `a` in container `b` is not in the list, the molecule is "not present" in this container. **What about parameters?**|
+|                  |          |          |                   |          |       | Values of parameters (global and local). Only list parameters (including ODE-based) which values are different from the original value in the BB. | An n x m list, with n the number of molecules and m the number of containers, holding start values of molecules, the corresponding scaling factors, and the "negative values allowed" property. If an entry for molecule `a` in container `b` is not in the list, the molecule is "not present" in this container.|
 
 ## Individuals-BB
+An Individuals-BB describes the **physiology** of an individual. Technically, an individuals-BB is a set of parameters sufficient to describe the individual. Each BB is **read-only** by defautl, the property that allows the re-qualification of projects. If the user decides to directly edit the values of the individual-BB, the BB becomes "non-qualifiable". Each "qualifiable" BB gets a snapshot that includes the information necessary to re-create this particular individual (compare to PK-Sim individuals).
+
+Every model imported from PK-Sim creates an individual-BB. Furthermore, it is possible to create Individuals with an interface similar to that from PK-Sim, where parameter sets are generated from the PK-Sim database.
+
+The Individual-BB is not a part of any module.
+
+## Protein Expression DB
 
 
 ## PK-Sim modules
@@ -127,6 +134,8 @@ Upon creation of a Model Configuration,  an individual **must** be selected if a
 An Individual-BB is always created upon import of a PK-Sim model based on the information stored in the "Individuals"-part of the PK-Sim snapshot. To create a new Individuals-entry, the respective individual has to be created in PK-Sim and exported to a file.
 
 To allow **aging**, this property must be selected upon creation of the individual in PK-Sim. In this case, the corresponding parameters well be represented by table formulas.
+
+## PK-Sim model to MoBi Project
 
 ## Populations
 Models can be exported to PK-Sim for population simulations.
