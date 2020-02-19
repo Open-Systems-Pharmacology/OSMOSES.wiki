@@ -20,17 +20,7 @@ A MoBi-project is based on **modules**. Every module consists of **building bloc
 | Module           |          |          |                   |          |       |    |   |                   |
 |------------------|----------|----------|-------------------|----------|-------|----|---|--------------------|
 | Spatial Structure| Molecules| Reactions| Passive Transports| Observers| Events| PV | IC |
-|                  |          |          |                   |          |       | Values of parameters (global and local). Only list parameters (including ODE-based) which values are different from the original value in the BB. | An n x m list, with n the number of molecules and m the number of containers, holding start values of molecules, the corresponding scaling factors, and the "negative values allowed" property. If an entry for molecule `a` in container `b` is not in the list, the molecule is "not present" in this container.|
-
-## Individuals-BB
-An Individuals-BB describes the **physiology** of an individual. Technically, an individuals-BB is a set of parameters sufficient to describe the individual. Each BB is **read-only** by defautl, the property that allows the re-qualification of projects. If the user decides to directly edit the values of the individual-BB, the BB becomes "non-qualifiable". Each "qualifiable" BB gets a snapshot that includes the information necessary to re-create this particular individual (compare to PK-Sim individuals).
-
-Every model imported from PK-Sim creates an individual-BB. Furthermore, it is possible to create Individuals with an interface similar to that from PK-Sim, where parameter sets are generated from the PK-Sim database.
-
-The Individual-BB is not a part of any module.
-
-## Protein Expression DB
-
+|                  |          |          |                   |          |       | Values of parameters (global and local). Only list parameters (including ODE-based) which values are different from the original value in the BB. | An n x m list, with n the number of (floating) molecules and m the number of containers, holding start values of molecules, the corresponding scaling factors, and the "negative values allowed" property. If an entry for molecule `a` in container `b` is not in the list, the molecule is "not present" in this container.|
 
 ## PK-Sim modules
 A project in MoBi can be based on a PBPK model exported from PK-Sim. This model is present as a **PK-Sim module** and contains *all of the BB types*. A model exported from PK-Sim can result in multiple PK-Sim modules in MoBi - a module with the basic PBPK model and extensions like the pregnancy module. The basic PK-Sim module must be sufficient for creating a valid model configuration. PK-Sim modules cannot be edited by default. If the user decides to edit a PK-Sim module, the PK-Sim module will be converted to an extension module. A project can contain multiple or no PK-Sim modules. Every PK-Sim module will contain the *snapshot* of the PK-Sim model that will allow recreating of the model in PK-Sim. As one PK-Sim model can result in multiple PK-Sim modules in MoBi, the same snapshot can be assigned to multiple modules.
@@ -117,7 +107,7 @@ Alternatively to the multiple selection of a submodule: multiple REPLACEMENT of 
 MoBi should provide a wizard similar to that in PK-Sim to allow convenient creation of administration protocolls. Combined with the **Generic modules** as described above, the administration protocolls could be stored as separate modules and applied repeatedly during model configuration creation. Only possible if _Alternative 2_ for generic modules is implemented.
 
 ## Individuals
-A new BB-type **Individuals** will be introduced. This BB is not part of a module but will be shared within the project. The entries of this BB contain spatial structure parameter sets describing individual physiology **and** the expression profiles of proteins. The respective parameters in the spatial structure BB will be filled out with "NaN"-values. When converting a PK-Sim module into an extension module (i.e., making the PK-Sim module editable), the user has to select an Individual based on which the missing values will be filled out.
+A new BB-type **Individuals** will be introduced. This BB is not part of a module but will be shared within the project. The entries of this BB contain spatial structure parameter sets describing individual physiology. The respective parameters in the spatial structure BB will be filled out with "NaN"-values. When converting a PK-Sim module into an extension module (i.e., making the PK-Sim module editable), the user has to select an Individual based on which the missing values will be filled out.
 
 In addition to parameter values, each Individual-entry stores the information needed to re-create the specific individual. The information is:
 - Species
@@ -127,13 +117,21 @@ In addition to parameter values, each Individual-entry stores the information ne
 - Weight
 - Height
 - User-defined Anatomy & Physiology (as in the corresponding PK-Sim tab).
-- **Expression profiles??**
 
 Upon creation of a Model Configuration,  an individual **must** be selected if a PK-Sim module is used. If no PK-Sim modules are used (e.g., a QSP model or a PBPK model using a PBPK module that has been changed and is no longer a valid PK-Sim module). In the hierarchy of the selected modules, the Individuals-BB always comes before the extension modules (i.e., the parameters are applied to the standard PK-Sim module (incl. PK-Sim extension modules, if applicable)).
 
-An Individual-BB is always created upon import of a PK-Sim model based on the information stored in the "Individuals"-part of the PK-Sim snapshot. To create a new Individuals-entry, the respective individual has to be created in PK-Sim and exported to a file.
+An Individual-BB is always created upon import of a PK-Sim model based on the information stored in the "Individuals"-part of the PK-Sim snapshot. Each BB is **read-only** by default, the property that allows the re-qualification of projects. If the user decides to directly edit the values of the individual-BB, the BB becomes "non-qualifiable". Each "qualifiable" BB gets a snapshot that includes the information necessary to re-create this particular individual (compare to PK-Sim individuals).
+
+It is possible to create Individuals with an interface similar to that from PK-Sim, where parameter sets are generated from the PK-Sim database.
 
 To allow **aging**, this property must be selected upon creation of the individual in PK-Sim. In this case, the corresponding parameters well be represented by table formulas.
+
+## Protein Expression BB
+Expression of proteins (i.e., non-floating molecules) will be defined in the Protein-Expression BB. As Individual-BB, the Protein expression BB is not a part of any module. Every model exported from PK-Sim creates a Protein Expression BB.
+
+Non-floating molecules are therefore not part of the IC-BB of any module.
+
+The exact structure is to be discussed.
 
 ## PK-Sim model to MoBi Project
 
