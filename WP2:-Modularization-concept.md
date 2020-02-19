@@ -1,4 +1,4 @@
-A concept of the implementation of the modularization concept for MoBi.
+Modularization concept for MoBi.
 
 ## Definitions:
 - **Entity**: everything within the model structure - molecule, container, parameter, parameter value...
@@ -134,6 +134,9 @@ Non-floating molecules are therefore not part of the IC-BB of any module.
 The exact structure is to be discussed.
 
 ## PK-Sim model to MoBi Project
+A PK-Sim simulation transfered to MoBi will result in following structure:
+
+
 
 ## Populations
 Models can be exported to PK-Sim for population simulations.
