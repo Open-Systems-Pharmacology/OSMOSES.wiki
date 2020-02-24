@@ -5,9 +5,11 @@ The goal of the re-qualification framework is to compare simulation results prod
 The structure of a PB-QSP MoBi-project that can be re-quialified is described in [WP2: Modularization concept](https://github.com/msevestre/OSP-OSMOSES/wiki/WP2:-Modularization-concept). In brief, the project consists of:
 
 - A set of **PK-Sim modules**, being a PBPK model imported from PK-Sim.
+- **Individuals**, being sets of parameter values describing the physiology of an individual.
+- **Protein Expression** profiles, being a set of parameters describing the expression (and localization) of proteins in an individual.
 - **Extension modules**, consisting of Building Blocks (BB).
 - **Model configurations**, being a combination of modules.
-  * Model configurations may contain **local properties (LP)** and **initial conditions (IP)** that are not present in the original modules. Upon model configuration creation, these entries are populated according to default rules. The user can change these values (manually or importing from CSV/previously created BBs). The LP and IP special for the model configuration can be stored (e.g. as a PKML) and be imported as new modules, or imported into an existing model configuration.
+  * Model configurations may contain **initial conditions (IC)** that are not present in the original modules. Upon model configuration creation, these entries are populated according to default rules. The user can change these values (manually or importing from CSV/previously created BBs). The IC special for the model configuration can be stored (e.g. as a PKML) and be imported as new modules, or imported into an existing model configuration.
 - **Models** as instances of model configurations. User can change values of the parameters in the models.
 
 During the re-qualification process, the project will be rebuilt from the **MoBi-snapshot**.
@@ -19,10 +21,57 @@ For each MoBi-project, a **snapshot** can be created from the File-menu. The str
 - List of PK-Sim snapshots. Each PK-Sim module in a MoBi-project has an assigned PK-Sim snapshot with all the information required to re-create the whole PK-Sim model (i.e., the combination of basic PBPK and PK-Sim extension modules). Each PK-Sim sub-snapshot has a unique ID. Every PK-Sim snapshot is exported to MoBi-snapshot only **once**, with it's ID stored in the list.
 - List assigning snapshot ID to PK-Sim module names
 - List of individual BBs. Each entry contains the information necessary to re-create the individual parameter set and the name of the individual.
+- List of expression profiles. Every entry contains the whole expression profile.
 - List of extension modules, containing the name of the module. Additionally, the module will be exported as PKML.
 - Observed data (as in PK-Sim snapshot)
-- List of model configurations, containing the name, ordered list of modules (names), and the list of user-changed local properties _LP_diff_.
-- List of models, including the name and ID of the model, name of the model configuration the model is created from, name of the selected individual, simulation settings such as output intervals, solver settings, user-defined parameter values _P_diff_ and initial conditions _IC_diff_, and the mapping of model outputs with observed data (== plot configuration).
+- List of model configurations, containing the name, ordered list of modules (names), name of the individual (if applicable), name of the expression profile (if applicable), and the list of user-changed initial conditions _IC_diff_ and parameter values _PV_diff_.
+- List of models, including the name and ID of the model, name of the model configuration the model is created from, name of the selected individual, name of selected expression profile, simulation settings such as output intervals, solver settings, user-defined parameter values _P_Vdiff_ and initial conditions _IC_diff_, and the mapping of model outputs with observed data (== plot configuration).
+
+- ## MoBi Snapshot
+  - ### PK-Sim modules
+    - Name
+  - ### PK-Sim snapshots
+    - ID
+    - Snapshot information required to re-create the PK-Sim model
+  - ### Snapshot <-> Model map
+    - PK-Sim snapshot ID
+    - PK-Sim module name
+  - ### Individuals
+    - Species
+    - Population
+    - Gender
+    - Age
+    - Weight
+    - Height
+    - User-defined Anatomy and Physiology
+    - Name
+  ### Extension modules
+    - Name
+    - Exported PKML
+  ### Observed data
+    - See PK-Sim snapshot
+    - Name
+    - xVals
+    - yVals
+    - Metadata
+  ### Model configurations
+    - Name
+    - Ordered list of Module names
+    - Name of Individual
+    - Name of Expression Profile
+    - User-changed Initial conditions _IC_diff_
+    - User-changed Parameter values _PV_diff_
+  ### Models
+    - Name
+    - Name of Model configuration
+    - Name of Individual
+    - Name of Expression Profile
+    - User-changed Initial conditions _IC_diff_
+    - User-changed Parameter values _PV_diff_
+    - Simulation settings (output intervals, solver settings...)
+    - Plot configuration
+      - Mapping of model output <-> observed data
+      - Curve colors etc...
 
 ![MoBi_Snapshot](https://user-images.githubusercontent.com/25903040/63009109-265b7800-be84-11e9-8b43-5b590019a7fc.jpg)
 
