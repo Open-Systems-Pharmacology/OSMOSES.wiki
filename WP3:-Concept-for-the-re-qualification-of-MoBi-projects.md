@@ -45,23 +45,23 @@ For each MoBi-project, a **snapshot** can be created from the File-menu. The str
     - Height
     - User-defined Anatomy and Physiology
     - Name
-  ### Extension modules
+  - ### Extension modules
     - Name
     - Exported PKML
-  ### Observed data
+  - ### Observed data
     - See PK-Sim snapshot
     - Name
     - xVals
     - yVals
     - Metadata
-  ### Model configurations
+  - ### Model configurations
     - Name
     - Ordered list of Module names
     - Name of Individual
     - Name of Expression Profile
     - User-changed Initial conditions _IC_diff_
     - User-changed Parameter values _PV_diff_
-  ### Models
+  - ### Models
     - Name
     - Name of Model configuration
     - Name of Individual
@@ -73,19 +73,19 @@ For each MoBi-project, a **snapshot** can be created from the File-menu. The str
       - Mapping of model output <-> observed data
       - Curve colors etc...
 
-![MoBi_Snapshot](https://user-images.githubusercontent.com/25903040/63009109-265b7800-be84-11e9-8b43-5b590019a7fc.jpg)
-
 ## Steps of MoBi project re-qualification:
 
 1. Create the **snapshot** of the project.
     1. For each model configuration _MC_ of the project:
-        1. Internally, re-create a copy of the model configuration by combinding the PK-Sim modules with the extension modules as defined in model configuration. This will create a model configuration _MC'_ with LP populated based on default rules.
-    1. Compare LP of _MC_ and _MC'_ and store the differences _LP_diff_.
-    1. For each model within the model configuration, compare the parameter values and initial conditions with values in _MC'_. Store differences _P_diff_ and _IC_diff_.
+        1. Internally, re-create a copy of the model configuration by combinding the PK-Sim modules with the extension modules as defined in model configuration. This will create a model configuration _MC'_ with IC and PV populated based on default rules.
+    1. Compare IC of _MC_ and _MC'_ and store the differences _IC_diff_.
+    1. Compare PV of _MC_ and _MC'_ and store the differences _PV_diff_.
+    1. For each model within the model configuration, compare the parameter values and initial conditions with values in _MC'_. Store differences _PV_diff_model_ and _IC_diff_model_.
 1. Load snapshot of the PK-Sim module into PK-Sim and create a model from the snapshot.
 1. Send the new model (incl. new snapshot) to MoBi.
+1. If a read-only Individual with the same name exists - overwrite it with the new created individual. If a non-read-only individual with the same exists, import the new individual with a new unique name.
 1. Load extension modules from pkml.
 1. Recreate model configurations.
-1. LP and IP that are missing in the original modules are population according to default rules. Apply _IC_diff_.
-1. Re-create simulations and apply _P_diff_ and _IC_diff_.
+1. IC that are missing in the original modules are population according to default rules. Apply _IC_diff_ and _PV_diff_.
+1. Re-create models and apply _PV_diff_model_ and _IC_diff_model_.
 1. Run simulations and compare results (workflow from here on identical to PK-Sim re-qualification).
