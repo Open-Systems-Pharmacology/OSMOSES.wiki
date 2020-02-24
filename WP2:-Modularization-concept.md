@@ -136,8 +136,7 @@ The exact structure is to be discussed.
 ## PK-Sim model to MoBi Project
 A PK-Sim simulation transfered to MoBi will result in following structure:
 
-![PKSim_to_MoBi](https://user-images.githubusercontent.com/25903040/74836872-90b41000-5320-11ea-8839-0fb0b7cb7716.png)
-
+[[Figures/PKSim_to_MoBi.png]]
 
 ## Populations
 Models can be exported to PK-Sim for population simulations.
