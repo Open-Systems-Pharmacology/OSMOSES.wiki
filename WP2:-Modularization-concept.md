@@ -30,7 +30,7 @@ It is possible to save the snapshot associated with a PK-Sim module (e.g. right-
 ## Extension modules
 Each MoBi project contains any number of **Extension modules**.
 
-Each module containing molecules automatically contains default LP and IC entries for these molecules in the PK-Sim module(s) or the combination of all PK-Sim modules with the SS BB within the module.
+Each module containing molecules automatically contains default IC entries for these molecules in the PK-Sim module(s) or the combination of all PK-Sim modules with the SS BB within the module.
 
 Each SS defines default values of "isPresent" and "Negative values allowed" for certain types of molecules (floating compounds, enzymes, transporters) (selctable via a check-box). A SS BB within an extension module may contain containers that are _not connected_ with a common parent container. Example - a tumor organ and a kidney organ. Each top-level container within a sub-module ("Tumor" and "Kidney") **must** have a property "Parent container", which is the full path of the container in the hierarchy. During combination of the modules, containers will be placed as direct children of the specified parent container.
 
@@ -69,7 +69,7 @@ The user can create entries either by typing the full path or by selecting them 
 -- Similarly, for PT we could introduce the "Add"-list to add conditions
 - For observers, the observerst themselves and the conditions similarly as for the PT
 - For Events, full path to the container that should be removed.
-- No "Delete" for IC, LP, and PV
+- No "Delete" for IC and PV
 - No "Delete" for the "Individuals"-BB.
 
 In case an entry defined in the "Delete"-list is not found, the model configuration should be created and a warning generated.
@@ -85,17 +85,21 @@ Specific combination of modules is called **model configuration**. Upon building
 
 Deletions are performed according to the hierarchy of the selected modules. I.e., if extension module 1 has an entry "Organism|Kidney" in the "Deletion"-list, and extension module 2 has a container "Organism|Kidney" (extended kidney), the final model configuration **will** have a kidney, because module 2 is applied after module 1.
 
-The model configuration will potentially contain LP and IC values that are not defined in the modules (e.g., a combination of a module with new molecules with a module with a new organ). These values are populated with default values (initial condition e.g. 0). The newly created BBs can be exported and re-imported as new modules, resulting in modules containg the intial conditions for these non-standard combinations.
+If a model configuration contains a PK-Sim module, the user has to select an Individual and an Expression Profile (optionally).
+
+The model configuration will potentially contain IC values that are not defined in the modules (e.g., a combination of a module with new molecules with a module with a new organ). These values are populated with default values (initial condition e.g. 0). The newly created BBs can be exported and re-imported as new modules, resulting in modules containg the intial conditions for these non-standard combinations.
 
 Model configurations can be **configured** and **cloned**.
 
-From model configurations, **models** can be created. A single model configuration can have multiple models. All these models will have the same structure, but may differ in their parameters. *Batch actions* such as "run all", "update all" will be available as an option in the context menu of model configuration.
+From model configurations, **models** can be created. A single model configuration can have multiple models. All these models will have the same structure, but may differ in their parameters. During creation of a model from the model configuration, the user can select a different Individual and/or Expression Profile.
+
+*Batch actions* such as "run all", "update all" will be available as an option in the context menu of model configuration.
 
 ## Commit changes
 Commit to module will replace commit to BB. Only commiting changed values of parameters will be supported. The changed value will be propagated to the PV of the last module where the respective parameter is present. E.g., if Parameter A is present in Modules 4, 2, and any PK-Sim module (the number corresponds to the hierarchy selected during model configuration creation), the value will be propagated to Module 4. _Alternatively_: Show dialogue to select to which module the changes should be commited to.
 
 ## Generic modules
-Some modules should be applied to not specified molecules. As an example, a module of binding to Albumin with dynamic albumin PBPK. Such a module would provide albumin PBPK parts (i.e., molecules, reactions, LP and initial conditions) and reactions (and potentially parameter values) that are generic for the binding partner. Generic molecules are defined by using naming convention such as _MOLECULE_yourmoleculename1_, _MOLECULE_yourmoleculename2_, etc. A reaction defining the binding of a molecule to albumin will have _MOLECULE_yourmoleculename1_ and albumin (provided within the module) as educts, and _MOLECULE_yourmoleculename2_ as product.
+Some modules should be applied to not specified molecules. As an example, a module of binding to Albumin with dynamic albumin PBPK. Such a module would provide albumin PBPK parts (i.e., molecules, reactions, and IC) and reactions (and potentially parameter values) that are generic for the binding partner. Generic molecules are defined by using naming convention such as _MOLECULE_yourmoleculename1_, _MOLECULE_yourmoleculename2_, etc. A reaction defining the binding of a molecule to albumin will have _MOLECULE_yourmoleculename1_ and albumin (provided within the module) as educts, and _MOLECULE_yourmoleculename2_ as product.
 
 The concept of generic keywords also allows to overwrite values of parameters / properties of molecues, e.g., resetting the value of "Fraction unbound" to 1 for the dynamic albumin binding module. In the PV of the module, the path to the parameter will read "_MOLECULE_yourmoleculename1_|Fraction unbound".
 
