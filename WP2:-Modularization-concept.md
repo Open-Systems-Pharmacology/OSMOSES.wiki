@@ -12,15 +12,31 @@ Modularization concept for MoBi.
 - **Simulation**: Combinatioin of the **model** and the results of a simulation of this model.
 - **Individual**: Parameter set describing the physiological properties of an individual. The parameter set referred to is limited to the parameters provided by PK-Sim (and, if extension of the SS require, some additional parameters), it should _not_ describe e.g. different disease states.
 - **MoBi-project**: A MoBi-file (e.g. *.mbp3) containing modules, model configurations, models, observed data, etc.
+- **Initial Conditions (IC) BB**: formerly known as Molecular Start Values. An n x m list, with n the number of (floating) molecules and m the number of containers, holding start values of molecules, the corresponding scaling factors, and the "negative values allowed" property. If an entry for molecule `a` in container `b` is not in the list, the molecule is "not present" in this container.
+- **Parameter Values (PV) BB**: formerly known as Parameter Start Values. Values of parameters (global and local). Only list parameters (including ODE-based) whose values are different from the original value in the BB.
 
 ## Project structure
 A MoBi-project is based on **modules**. Every module consists of **building blocks (BB)**, with BB types *Spatial Structures (SS)*, *Molecules*, *Reactions*, *Passive Transports (PT)*, *Observers*, *Events*, *Parameter Values (PV)*, and *Initial conditions (IC)*. Every module inlcudes exactly one BB of each type. Empty BBs are allowed.
 
 
-| Module           |          |          |                   |          |       |    |   |                   |
-|------------------|----------|----------|-------------------|----------|-------|----|---|--------------------|
-| Spatial Structure| Molecules| Reactions| Passive Transports| Observers| Events| PV | IC |
-|                  |          |          |                   |          |       | Values of parameters (global and local). Only list parameters (including ODE-based) which values are different from the original value in the BB. | An n x m list, with n the number of (floating) molecules and m the number of containers, holding start values of molecules, the corresponding scaling factors, and the "negative values allowed" property. If an entry for molecule `a` in container `b` is not in the list, the molecule is "not present" in this container.|
+| Module           |Comments  | 
+|------------------|----------|
+| Spatial Structure| |
+|------------------|----------|
+|    Molecules     ||
+|------------------|----------|
+|    Reactions     ||
+|------------------|----------|
+|Passive Transports||
+|------------------|----------|
+|    Observers     ||
+|------------------|----------|
+|      Events      ||
+|------------------|----------|
+|      PV          ||
+|------------------|----------|
+|      IC          ||
+|                  |          |
 
 ## PK-Sim modules
 A project in MoBi can be based on a PBPK model exported from PK-Sim. This model is present as a **PK-Sim module** and contains *all of the BB types*. A model exported from PK-Sim can result in multiple PK-Sim modules in MoBi - a module with the basic PBPK model and extensions like the pregnancy module. The basic PK-Sim module must be sufficient for creating a valid model configuration. PK-Sim modules cannot be edited by default. If the user decides to edit a PK-Sim module, the PK-Sim module will be converted to an extension module. A project can contain multiple or no PK-Sim modules. Every PK-Sim module will contain the *snapshot* of the PK-Sim model that will allow recreating of the model in PK-Sim. As one PK-Sim model can result in multiple PK-Sim modules in MoBi, the same snapshot can be assigned to multiple modules.
