@@ -27,6 +27,9 @@ A project in MoBi can be based on a PBPK model exported from PK-Sim. This model 
 
 It is possible to save the snapshot associated with a PK-Sim module (e.g. right-click "Save PK-Sim snapshot") so the model can be recreated in PK-Sim.
 
+Can we have more than one PK-Sim module?
+- Technically yes, and can be **merged as we know it**
+
 ## Extension modules
 Each MoBi project contains any number of **Extension modules**.
 
