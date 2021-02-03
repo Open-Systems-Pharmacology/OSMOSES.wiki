@@ -22,21 +22,13 @@ A MoBi-project is based on **modules**. Every module consists of **building bloc
 | Module BBs       |Comments  | 
 |------------------|----------|
 | Spatial Structure| abc      |
-|------------------|----------|
 |    Molecules     | cde      |
-|------------------|----------|
 |    Reactions     ||
-|------------------|----------|
 |Passive Transports||
-|------------------|----------|
 |    Observers     ||
-|------------------|----------|
 |      Events      ||
-|------------------|----------|
 |      PV          ||
-|------------------|----------|
 |      IC          ||
-|                  |          |
 
 ## PK-Sim modules
 A project in MoBi can be based on a PBPK model exported from PK-Sim. This model is present as a **PK-Sim module** and contains *all of the BB types*. A model exported from PK-Sim can result in multiple PK-Sim modules in MoBi - a module with the basic PBPK model and extensions like the pregnancy module. The basic PK-Sim module must be sufficient for creating a valid model configuration. PK-Sim modules cannot be edited by default. If the user decides to edit a PK-Sim module, the PK-Sim module will be converted to an extension module. A project can contain multiple or no PK-Sim modules. Every PK-Sim module will contain the *snapshot* of the PK-Sim model that will allow recreating of the model in PK-Sim. As one PK-Sim model can result in multiple PK-Sim modules in MoBi, the same snapshot can be assigned to multiple modules.
