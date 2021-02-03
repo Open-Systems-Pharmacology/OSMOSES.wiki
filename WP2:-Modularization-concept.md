@@ -19,11 +19,11 @@ Modularization concept for MoBi.
 A MoBi-project is based on **modules**. Every module consists of **building blocks (BB)**, with BB types *Spatial Structures (SS)*, *Molecules*, *Reactions*, *Passive Transports (PT)*, *Observers*, *Events*, *Parameter Values (PV)*, and *Initial conditions (IC)*. Every module inlcudes exactly one BB of each type. Empty BBs are allowed.
 
 
-| Module           |Comments  | 
+| Module BBs       |Comments  | 
 |------------------|----------|
 | Spatial Structure| |
 |------------------|----------|
-|    Molecules     ||
+|    Molecules     | |
 |------------------|----------|
 |    Reactions     ||
 |------------------|----------|
