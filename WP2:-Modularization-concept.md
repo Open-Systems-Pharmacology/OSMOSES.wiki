@@ -5,8 +5,8 @@ Modularization concept for MoBi.
 - **Building Block (BB)**: remains as in current OSPS logic - a summary of specific model parts.
 - **Module**: A set of BB
   - _PK-Sim module_: A module based on a PK-Sim model. Not editable by default and will turn into an xModule if "set to" _editable_. May contain the whole PBPK model or just some modules (_what is meant by "just some modules"?_).
-  - _Extension module_: (xMoodule) Editable modules that can be combined with PK-Sim modules.
-- **PK-Sim snapshot**: part of the PK-Sim module allowing the re-creation of the this PK-Sim module or the combination of PK-Sim modules.
+  - _Extension module_: (xModule) Editable modules that can be combined with PK-Sim modules in a _Model Configuration_.
+- **PK-Sim snapshot**: part of the PK-Sim module allowing the re-creation of the this PK-Sim module or the combination of PK-Sim modules (_why also the "combination of PK-Sim modules"?_).
 - **Model configuration**: combination of modules.
 - **Model**: An instance of a model configuration.
 - **Simulation**: Combinatioin of the **model** and the results of a simulation of this model.
