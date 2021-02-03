@@ -21,7 +21,7 @@ A MoBi-project is based on **modules**. Every module consists of **building bloc
 
 | Module BBs       |Comments  | 
 |------------------|----------|
-| Spatial Structure| |
+| Spatial Structure| abc |
 |------------------|----------|
 |    Molecules     | |
 |------------------|----------|
