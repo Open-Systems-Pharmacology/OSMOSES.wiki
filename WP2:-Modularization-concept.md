@@ -149,9 +149,7 @@ Non-floating molecules are therefore not part of the IC-BB of any module.
 The exact structure is to be discussed.
 
 ## PK-Sim model to MoBi Project
-A PK-Sim simulation transfered to MoBi will result in following structure:
-
-[[Figures/PKSim_to_MoBi.png]]
+[Export Model to MoBi](https://github.com/Open-Systems-Pharmacology/OSMOSES/wiki/WP2.1x:-Export-Model-to-MobI)
 
 ## Populations
 Models can be exported to PK-Sim for population simulations.
